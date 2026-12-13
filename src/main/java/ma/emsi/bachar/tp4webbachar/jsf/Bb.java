@@ -82,6 +82,9 @@ public class Bb implements Serializable {
                     are you tell them the average price of a meal.
                     """;
             this.listeRolesSysteme.add(new SelectItem(role, "Guide touristique"));
+            this.listeRolesSysteme.add(
+                    new SelectItem(LlmClient.ROLE_COURS, "Assistant de cours (PDF)")
+            );
         }
 
         return this.listeRolesSysteme;
