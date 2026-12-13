@@ -14,6 +14,7 @@ import jakarta.inject.Inject;
 
 import java.io.Serializable;
 import java.util.Map;
+import dev.langchain4j.rag.query.transformer.CompressingQueryTransformer;
 
 @Dependent
 public class LlmClient implements Serializable {
@@ -62,9 +63,9 @@ public class LlmClient implements Serializable {
                     .build();
 
             var augmentor = DefaultRetrievalAugmentor.builder()
+                    .queryTransformer(new CompressingQueryTransformer(model))
                     .queryRouter(routeur)
                     .build();
-
             builder.retrievalAugmentor(augmentor);
         }
 
